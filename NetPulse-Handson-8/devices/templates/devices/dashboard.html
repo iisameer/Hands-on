@@ -1,0 +1,51 @@
+{% extends "devices/base.html" %}
+{% block title %}Overview · NetPulse{% endblock %}
+{% block content %}
+  <section class="page-heading">
+    <div>
+      <p class="eyebrow">Operations / Overview</p>
+      <h1>Network overview</h1>
+      <p class="page-description">Live inventory summary from the Django device registry.</p>
+    </div>
+    <a class="button primary" href="{{ add_device_url }}">Add Device <span aria-hidden="true">+</span></a>
+  </section>
+
+  <section class="summary-grid" aria-label="Device totals">
+    <article class="summary-card total-card">
+      <span class="summary-label">Total devices</span>
+      <strong class="summary-value">{{ total_devices }}</strong>
+      <span class="summary-note">Registered in NetPulse</span>
+    </article>
+    <article class="summary-card online-card">
+      <span class="summary-label">Online</span>
+      <strong class="summary-value">{{ online_devices }}</strong>
+      <span class="summary-note">Reporting online</span>
+    </article>
+    <article class="summary-card offline-card">
+      <span class="summary-label">Offline</span>
+      <strong class="summary-value">{{ offline_devices }}</strong>
+      <span class="summary-note">Require attention</span>
+    </article>
+    <article class="summary-card location-card">
+      <span class="summary-label">Locations</span>
+      <strong class="summary-value">{{ location_count }}</strong>
+      <span class="summary-note">Distinct sites</span>
+    </article>
+  </section>
+
+  <section class="content-panel overview-panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Device monitoring</h2>
+        <p>Review the device inventory and current connection status.</p>
+      </div>
+      <a class="text-link" href="{% url 'devices:device_list' %}">Open inventory <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="overview-strip">
+      <span class="live-indicator" aria-hidden="true"></span>
+      <span>Inventory connected</span>
+      <span class="overview-divider"></span>
+      <span>{{ total_devices }} devices across {{ location_count }} locations</span>
+    </div>
+  </section>
+{% endblock %}
